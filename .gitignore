@@ -1,0 +1,109 @@
+# RepatriaDesk — .gitignore
+# Petros added half of this, I added the other half at 3am after the March incident
+# не спрашивай
+
+# --- environment & secrets ---
+.env
+.env.*
+!.env.example
+*.secret
+secrets/
+config/local.yml
+config/production.yml
+
+# credentials that should NEVER have been here (see commit a3f9c11, you know what you did)
+config/credentials.json
+vault_tokens.txt
+*.pem
+*.key
+*.p12
+*.pfx
+serviceaccount*.json
+
+# --- the march incident ---
+# Fatima accidentally pushed a whole folder of real death certificates on March 4
+# PR #338 was a nightmare. never again.
+real_certs/
+uploads/death_certs/
+tmp/dc_scan_*/
+fixtures/real/
+# JIRA-4471 — still not resolved btw, legal is "reviewing the exposure"
+sensitive_fixtures/
+
+# --- embalming cert test fixtures (the fake ones are fine, the others... see above) ---
+test/fixtures/embalming/real_*
+test/fixtures/consular/actual_*
+spec/fixtures/documents/DO_NOT_COMMIT/
+*.cert.real
+*.dc.pdf
+# keep the fake ones:
+# !test/fixtures/embalming/mock_*   <- uncommenting this breaks rspec, ask Dmitri
+
+# --- build artifacts ---
+dist/
+build/
+out/
+.cache/
+tmp/
+temp/
+*.tmp
+*.log
+logs/
+
+# --- node ---
+node_modules/
+.npm
+.yarn/
+yarn-error.log
+package-lock.json
+# 왜 package-lock을 ignore하냐고? 묻지마. 이 프로젝트 특수한 사정이 있어.
+
+# --- ruby / rails ---
+.bundle/
+vendor/bundle
+*.rbc
+capybara-*.html
+rerun.txt
+coverage/
+spec/reports/
+.rspec_status
+db/*.sqlite3
+db/*.sqlite3-journal
+# TODO: check if db/schema.rb should be here — Yusuf said no but I disagree
+
+# --- python (the old scraper scripts nobody deleted) ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+
+# --- terraform (infra lives here now apparently, thanks Sven) ---
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+# !!! tfvars has had prod keys in it before. do not commit. ever. !!!
+
+# --- os garbage ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.sublime-project
+.sublime-workspace
+
+# --- misc things I keep accidentally staging ---
+scratch/
+notes/
+my_notes*.txt
+TODO_local.md
+debug_output/
+# pourquoi est-ce que j'ai un dossier "scratch" avec 4GB de trucs? bonne question
